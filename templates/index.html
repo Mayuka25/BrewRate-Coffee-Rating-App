@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BrewRate | Coffee Rating Experience</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">☕</span>
+            <span>Brew<span class="logo-highlight">Rate.</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#coffees">Explore Coffee</a>
+            <a href="#leaderboard">Leaderboard</a>
+        </nav>
+
+        <a href="#coffees" class="nav-button">
+            Rate Your Coffee <span>↗</span>
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    THE COMMUNITY COFFEE EXPERIENCE
+                </div>
+
+                <h1>
+                    Every Cup Has<br>
+                    A <span>Story.</span>
+                </h1>
+
+                <p>
+                    Discover amazing coffees, share your ratings,
+                    and help the community find its next favourite cup.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#coffees" class="primary-button">
+                        Explore Coffees <span>→</span>
+                    </a>
+
+                    <a href="#leaderboard" class="secondary-button">
+                        View Rankings
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div class="stat-item">
+                        <h3>20</h3>
+                        <p>Coffee Varieties</p>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="stat-item">
+                        <h3>5★</h3>
+                        <p>Rating System</p>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Community Rated</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-image-frame">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000"
+                        alt="Freshly brewed coffee"
+                    >
+
+                    <div class="image-overlay"></div>
+
+                    <div class="floating-card floating-top">
+                        <span class="floating-icon">✦</span>
+                        <div>
+                            <strong>Made for coffee lovers</strong>
+                            <small>Discover your perfect cup</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-bottom">
+                        <div class="floating-stars">★★★★★</div>
+                        <strong>Rate. Review. Repeat.</strong>
+                    </div>
+
+                </div>
+
+                <div class="hero-circle circle-one"></div>
+                <div class="hero-circle circle-two"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COFFEE SECTION -->
+        <section class="coffee-section" id="coffees">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">THE COLLECTION</span>
+                    <h2>Find Your <span>Perfect Brew.</span></h2>
+                    <p>Explore our collection and rate the coffees you love.</p>
+                </div>
+
+                <div class="coffee-counter">
+                    <span id="coffeeCount">20</span>
+                    <small>COFFEE OPTIONS</small>
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="filter-bar">
+
+                <button class="filter-btn active" data-filter="all">
+                    All Coffee
+                </button>
+
+                <button class="filter-btn" data-filter="Strong & Bold">
+                    Strong & Bold
+                </button>
+
+                <button class="filter-btn" data-filter="Creamy Classic">
+                    Creamy
+                </button>
+
+                <button class="filter-btn" data-filter="Chilled Favourite">
+                    Cold Coffee
+                </button>
+
+                <div class="sort-control">
+                    <span>Sort by:</span>
+
+                    <select id="sortSelect">
+                        <option value="default">Recommended</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="votes">Most Popular</option>
+                        <option value="price">Price: Low to High</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- COFFEE CARDS -->
+            <div class="coffee-grid" id="coffeeGrid">
+
+                <div class="loading-state">
+                    <div class="loader"></div>
+                    <p>Preparing your coffee collection...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEADERBOARD -->
+        <section class="leaderboard-section" id="leaderboard">
+
+            <div class="leaderboard-heading">
+
+                <div>
+                    <span class="section-label">COMMUNITY FAVOURITES</span>
+                    <h2>The Coffee <span>Leaderboard.</span></h2>
+                    <p>See which coffees are winning the hearts of coffee lovers.</p>
+                </div>
+
+                <div class="trophy-icon">🏆</div>
+
+            </div>
+
+
+            <div class="leaderboard-container">
+
+                <div class="leaderboard-header">
+                    <span>RANK</span>
+                    <span>COFFEE</span>
+                    <span>RATINGS</span>
+                    <span>AVERAGE</span>
+                </div>
+
+                <div id="leaderboardList">
+
+                    <div class="loading-state">
+                        <div class="loader"></div>
+                        <p>Loading rankings...</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA SECTION -->
+        <section class="cta-section">
+
+            <div class="cta-content">
+
+                <span class="section-label">YOUR TASTE MATTERS</span>
+
+                <h2>Good Coffee Deserves<br><span>Great Ratings.</span></h2>
+
+                <p>
+                    Every rating helps others discover their next favourite coffee.
+                    Be part of the community!
+                </p>
+
+                <a href="#coffees" class="primary-button">
+                    Start Rating <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="cta-decoration">☕</div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">☕</span>
+            <span>Brew<span class="logo-highlight">Rate.</span></span>
+        </a>
+
+        <p>Made for coffee lovers, one rating at a time.</p>
+
+        <span class="footer-credit">
+            Full Stack Development Project | © 2026
+        </span>
+
+    </footer>
+
+
+    <!-- RATING MODAL -->
+    <div class="modal-overlay" id="ratingModal">
+
+        <div class="rating-modal">
+
+            <button class="modal-close" id="closeModal">×</button>
+
+            <div class="modal-coffee-image">
+                <img id="modalImage" src="" alt="Selected coffee">
+            </div>
+
+            <span class="section-label">SHARE YOUR EXPERIENCE</span>
+
+            <h2 id="modalCoffeeName">Rate This Coffee</h2>
+
+            <p>How would you rate this coffee?</p>
+
+            <div class="star-rating" id="starRating">
+
+                <button type="button" data-rating="1">★</button>
+                <button type="button" data-rating="2">★</button>
+                <button type="button" data-rating="3">★</button>
+                <button type="button" data-rating="4">★</button>
+                <button type="button" data-rating="5">★</button>
+
+            </div>
+
+            <p class="rating-label" id="ratingLabel">
+                Select your rating
+            </p>
+
+            <button class="submit-rating-btn" id="submitRating" disabled>
+                Submit Rating →
+            </button>
+
+            <p class="modal-note">
+                You can rate each coffee only once.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
