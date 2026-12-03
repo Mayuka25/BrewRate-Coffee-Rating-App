@@ -1,6 +1,13 @@
+
 # ☕ BrewRate – Coffee Rating Application
 
 BrewRate is a modern, interactive coffee rating web application built using Flask and SQLite. Users can explore different coffee varieties, submit ratings, and discover top-rated coffees.
+
+## 🎥 Demo Video
+
+Watch the complete application demo:
+
+[▶️ BrewRate – Live Demo](https://youtu.be/4Z05nRta4OA)
 
 ## ✨ Features
 
@@ -53,6 +60,8 @@ Coffee-Rating-App/
 ├── app.py
 ├── requirements.txt
 ├── .gitignore
+├── README.md
+├── DEMO.md
 ├── templates/
 │   └── index.html
 └── static/
@@ -71,3 +80,11 @@ To develop a user-friendly web application that allows users to explore and rate
 **Mayuka M**
 
 B.E. Electronics and Communication Engineering
+
+GitHub: [Mayuka25](https://github.com/Mayuka25)
+
+## 📌 Internship
+
+VirtualWorks – Full Stack Development Internship
+
+Task 3 – Coffee Rating Application
